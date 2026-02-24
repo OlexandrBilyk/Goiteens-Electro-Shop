@@ -1,0 +1,48 @@
+{% extends '../base.html' %}
+
+{% block title %}Оформлення замовлення{% endblock %}
+
+{% block style %}
+{{ block.super }}
+<style>
+    form {
+        max-width: 600px;
+        margin: 0 auto;
+        background: var(--card-bg);
+        padding: 2.5rem;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+    }
+
+    form p {
+        margin-bottom: 1.5rem;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg-color);
+        color: white;
+        margin-top: 0.5rem;
+        box-sizing: border-box;
+    }
+
+    input:focus {
+        border-color: var(--accent);
+        outline: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h2 style="text-align: center;">Оформлення замовлення</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Оформити замовлення</button>
+</form>
+{% endblock %}

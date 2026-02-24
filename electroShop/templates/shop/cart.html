@@ -1,0 +1,83 @@
+{% extends '../base.html' %}
+{% block title %}Кошик{% endblock %}
+
+{% block style %}
+{{ block.super }}
+<style>
+    .cart-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .cart-item {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .cart-img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    .cart-info {
+        flex-grow: 1;
+    }
+
+    .controls {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .qty-btn {
+        background: var(--border);
+        color: white;
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+
+    .remove-link {
+        color: var(--danger);
+        font-size: 0.9rem;
+        text-decoration: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<ul class="cart-list">
+    {% for p in cart_items %}
+    <li class="cart-item">
+        <img src="{{p.product.image.url}}" alt="{{p.product.name}}" class="cart-img">
+        <div class="cart-info">
+            <h3>{{p.product.name}}</h3>
+            <p>{{p.total_price}} грн</p>
+        </div>
+        <div class="controls">
+            <a href="{% url 'remove_one' p.product.id %}" class="qty-btn">-</a>
+            <span>{{p.amount}}</span>
+            <a href="{% url 'add_cart' p.product.id %}" class="qty-btn">+</a>
+        </div>
+        <a href="{% url 'remove' p.product.id %}" class="remove-link">Видалити</a>
+    </li>
+    {% endfor %}
+</ul>
+{% if cart_items %}
+<div style="text-align: right; margin-top: 2rem;">
+    <a href="{% url 'checkout' %}" class="btn">Оформити замовлення</a>
+</div>
+{% endif %}
+{% endblock %}

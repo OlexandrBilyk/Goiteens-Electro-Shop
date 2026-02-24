@@ -1,0 +1,64 @@
+{% extends '../base.html' %}
+
+{% block title %}Історія замовлень{% endblock %}
+
+{% block style %}
+{{ block.super }}
+<style>
+    .history-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--card-bg);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-top: 2rem;
+    }
+
+    .history-table th {
+        background: #1e2538;
+        color: var(--accent);
+        padding: 1.2rem;
+        text-align: left;
+    }
+
+    .history-table td {
+        padding: 1.2rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .history-table tr:hover {
+        background: rgba(0, 242, 255, 0.03);
+    }
+
+    .status-badge {
+        background: var(--border);
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<h2>Історія замовлень</h2>
+<table class="history-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Статус</th>
+            <th>Сума</th>
+            <th>Дата</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for h in history %}
+        <tr>
+            <td>#{{h.order.id}}</td>
+            <td><span class="status-badge">{{ h.order.status }}</span></td>
+            <td><strong>{{ h.order.total_price }} грн</strong></td>
+            <td style="color: var(--text-muted)">{{ h.order.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

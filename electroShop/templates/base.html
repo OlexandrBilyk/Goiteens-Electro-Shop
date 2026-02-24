@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Головна{% endblock %}</title>
+</head>
+{% block style %}
+<style>
+    :root {
+        --bg: #0f172a;
+        --card-bg: #1e293b;
+        --accent: #38bdf8;
+        --accent-hover: #0ea5e9;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --danger: #ef4444;
+        --success: #22c55e;
+        --border: #334155;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+    }
+
+    a {
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s;
+    }
+
+    header {
+        background: rgba(30, 41, 59, 0.8);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    header ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin: 0;
+        padding: 0;
+    }
+
+    header a {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    header a:hover {
+        color: var(--accent);
+    }
+
+    main {
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 0 1.5rem;
+    }
+
+    .hero {
+        text-align: center;
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        padding: 4rem 2rem;
+        border-radius: 24px;
+        border: 1px solid var(--border);
+        margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+        color: var(--accent);
+        margin-bottom: 1rem;
+    }
+
+    .contact {
+        background: var(--card-bg);
+        padding: 2rem;
+        border-radius: 16px;
+        border-left: 4px solid var(--accent);
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background: var(--accent);
+        color: #0f172a;
+        border-radius: 10px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s, background 0.3s;
+    }
+
+    .btn:hover {
+        background: var(--accent-hover);
+        transform: translateY(-2px);
+    }
+
+    .history-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: var(--card-bg);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-top: 2rem;
+    }
+
+    .history-table th {
+        background: var(--border);
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+    }
+
+    .history-table td {
+        padding: 1rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .history-table tr:hover {
+        background: rgba(56, 189, 248, 0.05);
+    }
+
+    .item-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        padding: 0;
+        list-style: none;
+    }
+
+    .item-card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        padding: 1.5rem;
+        border: 1px solid var(--border);
+        transition: 0.3s;
+    }
+
+    .item-card:hover {
+        border-color: var(--accent);
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+    }
+
+    .item-img {
+        width: 100%;
+        border-radius: 12px;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+    }
+
+    footer {
+        text-align: center;
+        padding: 3rem;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+</style>
+{% endblock %}
+
+<body>
+    <header>
+        {% block header %}
+        <ul>
+            <li><a href="/">Головна</a></li>
+            <li><a href="/products/">Продукти</a></li>
+            <li><a href="/categories/">Категорії</a></li>
+            <li><a href="/cart/">Кошик</a></li>
+            <li><a href="/auth/profile/">Профіль</a></li>
+            <li><a href="/history/">Історія</a></li>
+        </ul>
+        {% endblock %}
+    </header>
+
+    <main>
+        {% block content %}
+        <section class="hero">
+            <h1>Вітаємо в нашому чудесному інтернет магазині</h1>
+            <p>Тут ви зможете купити будь які компонентні складові для вашого ПК</p>
+        </section>
+
+        <section class="contact">
+            <h3>Зв'яжіться з нами</h3>
+            <p>За електронною адресою <a href="mailto:sasha441gg@gmail.com"
+                    style="color:var(--accent)">sasha441gg@gmail.com</a></p>
+            <p>За номером телефону <a href="tel:380634744892" style="color:var(--accent)">+380634744892</a></p>
+        </section>
+        {% endblock %}
+    </main>
+
+    <footer>
+        {% block footer %}
+        <p>@2026 Всі права захищені</p>
+        {% endblock %}
+    </footer>
+</body>
+</html>
